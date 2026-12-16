@@ -47,7 +47,7 @@ const navObs = new IntersectionObserver(
 targets.forEach((t) => navObs.observe(t));
 
 // Missing photos -> hide <img> so the placeholder shows through
-document.querySelectorAll("img").forEach((img) => {
+document.querySelectorAll("img:not(#lightbox-img)").forEach((img) => {
   const hide = () => (img.style.display = "none");
   if (img.complete && img.naturalWidth === 0) hide();
   else img.addEventListener("error", hide);
@@ -125,4 +125,86 @@ if (reduceMotion) {
     { threshold: 0.25 }
   );
   vids.forEach((v) => vidObs.observe(v));
+}
+
+// Full-screen lightbox preview for graphs, captures & animated demos
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lightbox-img");
+const lbCap = document.getElementById("lightbox-cap");
+const lbZoom = document.getElementById("lightbox-zoom");
+const lbPrev = document.getElementById("lightbox-prev");
+const lbNext = document.getElementById("lightbox-next");
+const lbClose = document.getElementById("lightbox-close");
+const lbStage = document.getElementById("lightbox-stage");
+const lbItems = [...document.querySelectorAll(".step-img, .step-media, .castle-shot, .castle-fullgraph")];
+
+if (lb && lbItems.length) {
+  let current = 0;
+  let lastTrigger = null;
+
+  const setZoom = (on) => {
+    lb.classList.toggle("zoomed", on);
+    lbZoom.classList.toggle("active", on);
+    lbZoom.textContent = on ? "Fit Screen" : "1:1 Zoom";
+  };
+
+  const show = (index) => {
+    current = (index + lbItems.length) % lbItems.length;
+    const item = lbItems[current];
+    const thumb = item.querySelector("img");
+    const stepTitle = item.closest(".step")?.querySelector(".step-text h4")?.textContent;
+    const shotTitle = item.querySelector(".castle-shot-cap b")?.textContent;
+    const fullTitle = item.querySelector(".castle-fullgraph-bar")?.textContent;
+    const caption = shotTitle || stepTitle || fullTitle || thumb?.alt || "";
+
+    setZoom(false);
+    lbImg.style.display = "block";
+    lbImg.src = item.getAttribute("href");
+    lbImg.alt = thumb?.alt || caption;
+    lbCap.textContent = `${current + 1} / ${lbItems.length}${caption ? " — " + caption : ""}`;
+    lbStage.scrollTo(0, 0);
+  };
+
+  const open = (index, trigger) => {
+    lastTrigger = trigger;
+    show(index);
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  };
+
+  const close = () => {
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    setZoom(false);
+    if (lastTrigger) lastTrigger.focus();
+  };
+
+  lbItems.forEach((item, i) => {
+    item.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(i, item);
+    });
+  });
+
+  lbZoom.addEventListener("click", () => setZoom(!lb.classList.contains("zoomed")));
+  lbImg.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setZoom(!lb.classList.contains("zoomed"));
+  });
+  lbPrev.addEventListener("click", () => show(current - 1));
+  lbNext.addEventListener("click", () => show(current + 1));
+  lbClose.addEventListener("click", close);
+  lbStage.addEventListener("click", (e) => {
+    if (e.target === lbStage) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(current - 1);
+    else if (e.key === "ArrowRight") show(current + 1);
+  });
 }

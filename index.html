@@ -24,8 +24,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script src="script.js?v=3" defer></script>
   </head>
   <body>
     <!-- Icon set (Lucide outline style, inlined so there is nothing to install) -->
@@ -197,9 +197,27 @@
             WANT A THIRD PROJECT? Copy a whole <article> above, paste it here,
             and change the text + link. Use class "card wide" or "card narrow".
             -->
-            <article class="card soon wide reveal">
-              <svg><use href="#i-sparkles" /></svg>
-              <p>More projects coming soon.</p>
+            <!-- ~~~~~~~~ PROJECT 3 (WIP) ~~~~~~~~ -->
+            <article class="card wide reveal">
+              <a class="thumb" href="#castle" aria-label="View Procedural Japanese Castle breakdown">
+                <div class="ph"></div>
+                <img class="cover" src="images/houdini/hero-entrance.webp" alt="Procedural Japanese Castle generated in Houdini 22" loading="lazy" />
+                <span class="badge">Procedural / Houdini 22 · WIP</span>
+              </a>
+              <div class="card-body">
+                <h3>Procedural Japanese Castle</h3>
+                <p class="card-desc">Rule-based Houdini 22 HDA generating a two-story Japanese castle with scalable exterior architecture, randomized interior rooms, tatami floors and modular instancing.</p>
+                <dl class="specs">
+                  <div><dt>Footprint</dt><dd>Width, length and grid controls dynamically resize both stories, roof eaves, stilts and entrance stairs.</dd></div>
+                  <div><dt>Interiors</dt><dd>Procedural Floor 1 &amp; Floor 2 room partitions, doorway density seeds, stair cutouts and four tatami layout modules.</dd></div>
+                  <div><dt>Instancing</dt><dd>Every wall, corner, stair and floor panel outputs through attribute_instance nodes for lightweight game-engine assembly.</dd></div>
+                  <div><dt>Status</dt><dd>In progress — core two-story generator and HDA controls built; refining stair edge cases and surface detailing next.</dd></div>
+                </dl>
+                <div class="card-foot">
+                  <div class="tags"><span class="tag">Houdini 22</span><span class="tag">HDA</span><span class="tag">Procedural</span><span class="tag">WIP</span></div>
+                  <a class="icon-btn" href="#castle" aria-label="See the Procedural Japanese Castle breakdown"><svg><use href="#i-arrow" /></svg></a>
+                </div>
+              </div>
             </article>
             <article class="card soon narrow reveal d1">
               <svg><use href="#i-layers" /></svg>
@@ -273,6 +291,129 @@
               <li class="step reveal">
                 <div class="step-text"><span class="step-no">03</span><h4>Erosion Voronoi</h4><p>Animated Voronoi cells drive colour and emission, while scrolling noise pushes the vertices for an eroding surface.</p></div>
                 <a class="step-img tall" href="images/zorb/voronoi.webp" target="_blank" rel="noreferrer"><img src="images/zorb/voronoi.webp" alt="Erosion Voronoi Shader Graph" loading="lazy" /></a>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PROCEDURAL JAPANESE CASTLE (HOUDINI WIP) ============ -->
+      <section class="section castle" id="castle">
+        <div class="container">
+          <div class="section-head">
+            <div class="reveal">
+              <p class="label">Work in Progress · Houdini 22 HDA</p>
+              <h2 class="title">Procedural <em>Japanese Castle.</em></h2>
+            </div>
+            <p class="reveal d1">A parametric Houdini Digital Asset building a two-story castle from footprint parameters to interior tatami rooms. Click any capture or node graph to inspect full size.</p>
+          </div>
+
+          <!-- ========== 01: OVERVIEW & ASSEMBLY ========== -->
+          <article class="effect">
+            <header class="effect-head reveal">
+              <span class="effect-no">Overview · WIP</span>
+              <h3>Turntable &amp; Layered Assembly</h3>
+              <p>Built in Houdini 22, the tool constructs a raised stilt terrace, wrap-around corridors, sweeping roof eaves and two interior stories. Every structural layer assembles procedurally from a single footprint grid.</p>
+              <div class="tags"><span class="tag on">Houdini 22</span><span class="tag">HDA</span><span class="tag">Procedural</span><span class="tag">In Progress</span></div>
+            </header>
+            <ol class="steps">
+              <li class="step media-left reveal">
+                <a class="step-media" href="images/houdini/turntable-360.webp" target="_blank" rel="noreferrer"><img src="images/houdini/turntable-360.webp" alt="360 degree turntable of the procedural Japanese castle" loading="lazy" /></a>
+                <div class="step-text"><span class="step-no">01</span><h4>360° Exterior Turntable</h4><p>Full two-story procedural exterior built in Houdini 22 — raised stilt foundation, wrap-around terraces, multi-tier roof eaves, lattice windows and front entrance stairs generated as one HDA.</p></div>
+              </li>
+              <li class="step media-left reveal">
+                <a class="step-media" href="images/houdini/floor-assembly.webp" target="_blank" rel="noreferrer"><img src="images/houdini/floor-assembly.webp" alt="Floor-by-floor procedural assembly of the castle" loading="lazy" /></a>
+                <div class="step-text"><span class="step-no">02</span><h4>Floor-by-Floor Assembly</h4><p>Constructs the castle in clean modular passes: Floor 1 exterior shell and entrance gate, Floor 1 interior rooms and tatami mats, Floor 2 exterior and partitions, then the upper roof and stairwell hatch.</p></div>
+              </li>
+            </ol>
+          </article>
+
+          <!-- ========== 02: HDA PARAMETER CONTROLS ========== -->
+          <article class="effect">
+            <header class="effect-head reveal">
+              <span class="effect-no">Tool Controls</span>
+              <h3>Parameters Driving the Castle</h3>
+              <p>Exposed HDA parameters control overall castle dimensions, room subdivision density, doorway seeds and interior stair placement independently across Floor 1 and Floor 2.</p>
+              <div class="tags"><span class="tag on">HDA Parameters</span><span class="tag">Non-Destructive</span></div>
+            </header>
+            <ol class="steps">
+              <li class="step media-left reveal">
+                <a class="step-media" href="images/houdini/tool-dimensions.webp" target="_blank" rel="noreferrer"><img src="images/houdini/tool-dimensions.webp" alt="Houdini HDA width and length dimension controls" loading="lazy" /></a>
+                <div class="step-text"><span class="step-no">01</span><h4>Castle Dimensions</h4><p><code>Width</code> and <code>Length</code> sliders on the <code>Size Control</code> network resize the base footprint grid, automatically recalculating perimeter stilts, wall spans, terrace railings and roof panels without breaking modular alignment.</p></div>
+              </li>
+              <li class="step media-left reveal">
+                <a class="step-media" href="images/houdini/tool-fl1-rooms.webp" target="_blank" rel="noreferrer"><img src="images/houdini/tool-fl1-rooms.webp" alt="Floor 1 procedural room density and door seed controls" loading="lazy" /></a>
+                <div class="step-text"><span class="step-no">02</span><h4>Floor 1 · Rooms &amp; Doors</h4><p><code>Room Density</code> and <code>Room Seed</code> subdivide the ground floor into varied chambers, while <code>Door Density</code> and <code>Door Seeds</code> procedurally carve connecting doorways across the interior wall intersections.</p></div>
+              </li>
+              <li class="step media-left reveal">
+                <a class="step-media" href="images/houdini/tool-fl1-stairs.webp" target="_blank" rel="noreferrer"><img src="images/houdini/tool-fl1-stairs.webp" alt="Floor 1 stair direction and seed controls" loading="lazy" /></a>
+                <div class="step-text"><span class="step-no">03</span><h4>Floor 1 · Stair Routing</h4><p><code>Stairs Direction</code> and <code>Stair Location Seed</code> reposition the interior staircase between rooms and dynamically update the boolean floor cutout (<code>bool_stair_surface</code>) to keep upper access clear.</p></div>
+              </li>
+              <li class="step media-left reveal">
+                <a class="step-media" href="images/houdini/tool-fl2-controls.webp" target="_blank" rel="noreferrer"><img src="images/houdini/tool-fl2-controls.webp" alt="Floor 2 exterior door offset, stair and room controls" loading="lazy" /></a>
+                <div class="step-text"><span class="step-no">04</span><h4>Floor 2 · Independent Controls</h4><p>Mirrors the procedural interior system for the second story with independent <code>Exterior Door Offset</code>, <code>Stair Direction</code>, <code>Room Density</code> and <code>Door Seeds</code> — letting each floor vary while sharing one modular kit.</p></div>
+              </li>
+            </ol>
+          </article>
+
+          <!-- ========== 03: EXTERIOR & INTERIOR CUTAWAYS ========== -->
+          <article class="effect">
+            <header class="effect-head reveal">
+              <span class="effect-no">Viewport Captures</span>
+              <h3>Exterior Detail &amp; Interior Cutaways</h3>
+              <p>High-resolution viewport passes showing the front gate framing, perimeter shell and color-coded tatami layouts fitted inside the generated Floor 1 and Floor 2 rooms.</p>
+            </header>
+            <div class="castle-gallery">
+              <a class="castle-shot reveal" href="images/houdini/entrance-closeup.webp" target="_blank" rel="noreferrer">
+                <div class="castle-shot-img"><img src="images/houdini/entrance-closeup.webp" alt="Entrance gate, stairs and lattice window closeup" loading="lazy" /></div>
+                <div class="castle-shot-cap"><b>Entrance &amp; Lattice Detail</b><span>Front stairs, gabled gate and window modules</span></div>
+              </a>
+              <a class="castle-shot reveal d1" href="images/houdini/front-elevation.webp" target="_blank" rel="noreferrer">
+                <div class="castle-shot-img"><img src="images/houdini/front-elevation.webp" alt="Front orthographic elevation of the castle" loading="lazy" /></div>
+                <div class="castle-shot-cap"><b>Front Elevation</b><span>Two-story roof tiers and stilt foundation</span></div>
+              </a>
+              <a class="castle-shot reveal d2" href="images/houdini/birdseye-overview.webp" target="_blank" rel="noreferrer">
+                <div class="castle-shot-img"><img src="images/houdini/birdseye-overview.webp" alt="Birdseye view of roof grid and stairwell hatch" loading="lazy" /></div>
+                <div class="castle-shot-cap"><b>Bird's-Eye Roof Grid</b><span>Modular roof panels and upper stair opening</span></div>
+              </a>
+              <a class="castle-shot reveal" href="images/houdini/floor1-exterior.webp" target="_blank" rel="noreferrer">
+                <div class="castle-shot-img"><img src="images/houdini/floor1-exterior.webp" alt="Floor 1 exterior shell and perimeter terrace" loading="lazy" /></div>
+                <div class="castle-shot-cap"><b>Floor 1 Exterior Shell</b><span>Perimeter corridor, railing and entrance deck</span></div>
+              </a>
+              <a class="castle-shot reveal d1" href="images/houdini/floor1-cutaway.webp" target="_blank" rel="noreferrer">
+                <div class="castle-shot-img"><img src="images/houdini/floor1-cutaway.webp" alt="Floor 1 interior cutaway showing colored tatami rooms" loading="lazy" /></div>
+                <div class="castle-shot-cap"><b>Floor 1 Interior Cutaway</b><span>Partitioned rooms, doorways and tatami layout</span></div>
+              </a>
+              <a class="castle-shot reveal d2" href="images/houdini/floor2-cutaway.webp" target="_blank" rel="noreferrer">
+                <div class="castle-shot-img"><img src="images/houdini/floor2-cutaway.webp" alt="Floor 2 interior cutaway showing rooms and stairwell" loading="lazy" /></div>
+                <div class="castle-shot-cap"><b>Floor 2 Interior Cutaway</b><span>Upper room layout and boolean stair cutout</span></div>
+              </a>
+            </div>
+          </article>
+
+          <!-- ========== 04: NODE NETWORK BREAKDOWN ========== -->
+          <article class="effect">
+            <header class="effect-head reveal">
+              <span class="effect-no">Node Architecture</span>
+              <h3>Inside the SOP Network</h3>
+              <p>The SOP graph separates footprint sizing, exterior kits, interior boolean logic and instancing into clean sub-networks for both floors. Click any network view to inspect node names.</p>
+            </header>
+            <a class="castle-fullgraph reveal" href="images/houdini/nodes-full.webp" target="_blank" rel="noreferrer">
+              <img src="images/houdini/nodes-full.webp" alt="Full Houdini SOP node network for Floor 1 and Floor 2" loading="lazy" />
+              <span class="castle-fullgraph-bar">Full SOP Network (16K) · Floor 1 &amp; Floor 2 — Click to open full view, or inspect 1:1 lossless modules below ↗</span>
+            </a>
+            <ol class="steps">
+              <li class="step reveal">
+                <div class="step-text"><span class="step-no">01</span><h4>Size Control &amp; Exterior Kit</h4><p>Red <code>Size Control</code> and <code>Size Control Grid</code> nodes (<code>pointgenerate1</code>, <code>Width</code>, <code>Length</code>, <code>height</code>) establish the base bounds. Separate modules place corners, walls, doors and terrace edges, using <code>foreach</code> primitive loops for ceilings and floors.</p></div>
+                <a class="step-img" href="images/houdini/nodes-size-exterior.webp" target="_blank" rel="noreferrer"><img src="images/houdini/nodes-size-exterior.webp" alt="Houdini Size Control and Floor 1 exterior node modules" loading="lazy" /></a>
+              </li>
+              <li class="step reveal">
+                <div class="step-text"><span class="step-no">02</span><h4>Interior Rooms, Stairs &amp; Tatami</h4><p>The green interior network splits rooms and doorways using <code>Sort_Room_seed</code> and <code>Sort_door_seed</code>, cuts stair openings with <code>bool_stair_surface</code>, and packs four color-coded tatami modules via <code>connectivity</code>, <code>foreach</code> loops and <code>attribwrangle</code>.</p></div>
+                <a class="step-img" href="images/houdini/nodes-interior-tatami.webp" target="_blank" rel="noreferrer"><img src="images/houdini/nodes-interior-tatami.webp" alt="Houdini interior room, stair boolean and tatami layout nodes" loading="lazy" /></a>
+              </li>
+              <li class="step reveal">
+                <div class="step-text"><span class="step-no">03</span><h4>Floor 2 &amp; Engine Instancing</h4><p>Floor 2 mirrors the modular pipeline with independent room, door and stair controls. Every piece orients via <code>Normal_Direction</code> and <code>copytopoints</code>, then outputs through <code>attribute_instance</code> (<code>ins_*</code>) into <code>OUT_castle</code> — with stair edge refinement and texturing next.</p></div>
+                <a class="step-img" href="images/houdini/nodes-floor2-instancing.webp" target="_blank" rel="noreferrer"><img src="images/houdini/nodes-floor2-instancing.webp" alt="Houdini Floor 2 network and attribute_instance output nodes" loading="lazy" /></a>
               </li>
             </ol>
           </article>
@@ -392,5 +533,19 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen image preview" hidden>
+      <div class="lightbox-bar">
+        <span class="lightbox-cap" id="lightbox-cap"></span>
+        <div class="lightbox-actions">
+          <button type="button" class="lb-btn" id="lightbox-zoom" aria-label="Toggle 100% zoom">1:1 Zoom</button>
+          <button type="button" class="lb-btn" id="lightbox-prev" aria-label="Previous image">←</button>
+          <button type="button" class="lb-btn" id="lightbox-next" aria-label="Next image">→</button>
+          <button type="button" class="lb-btn lb-close" id="lightbox-close" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" alt="" />
+      </div>
+    </div>
   </body>
 </html>
